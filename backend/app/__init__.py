@@ -1,0 +1,1 @@
+"""BriefReady FastAPI application package."""
