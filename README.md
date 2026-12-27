@@ -1,108 +1,267 @@
-# BriefReady
+# NEXORA – BriefReady
 
-AI-powered Project Brief Generator that converts unstructured client project requests into structured, editable project briefs.
+### From Unstructured Client Requests to Clear, Verified Project Briefs
 
-## Current Status: Phase 1 — Foundation
+NEXORA – BriefReady is an AI-powered project brief generation platform that transforms unstructured client requests into structured, editable and reviewable project briefs.
 
-Implemented in Phase 1:
-- React + Vite + TypeScript + Tailwind CSS frontend scaffold with live backend health check
-- Python FastAPI backend scaffold with modular layout and `GET /api/health`
-- Supabase PostgreSQL schema template (`supabase/schema.sql`)
-- Environment variable templates (`.env.example`) without exposing secrets
-- `.gitignore` and project documentation
+It helps developers, freelancers, project managers and teams understand client requirements, identify missing decisions and reduce misunderstandings before starting a project.
 
-Not yet implemented (planned for Phases 2–6):
-- Gemini API structured extraction (`google-genai`) and deterministic quote verification
-- Supabase CRUD persistence
-- Split-view editable brief workspace, deliverables checklist, and clarification questions
-- ReportLab PDF export
+## Live Application
 
-## Approved Architecture Decisions
+- **Frontend:** https://nexora-frontend-4mzv.onrender.com
+- **Backend API:** https://nexora-5qgy.onrender.com
+- **GitHub Repository:** https://github.com/sandhyaaiml/NEXORA
 
-- **Frontend:** React + Vite + TypeScript + Tailwind CSS
-- **Backend:** Python FastAPI
-- **Authentication:** Skipped for MVP
-- **Input:** Text input only for initial MVP (file upload deferred)
-- **AI:** Gemini API via the official `google-genai` SDK (`GEMINI_MODEL` env-configurable)
-- **Database:** Supabase (PostgreSQL)
-- **PDF Export:** Python ReportLab
+## Core Features
 
-## Folder Structure
+### 1. Flexible Input
+- Paste unstructured client requests.
+- Upload supported project documents (where enabled).
+- Process project requirements through AI.
+
+### 2. AI-Powered Requirement Extraction
+- Gemini-powered requirement extraction.
+- Identify project title and objectives.
+- Extract target audience and functional requirements.
+- Identify deadlines and budgets when provided.
+- Avoid inventing information that the client has not supplied.
+
+### 3. Editable Project Brief
+- Review extracted requirements.
+- Edit generated brief information.
+- Identify unclear or missing information.
+- Prepare a structured project brief for human review.
+
+### 4. Evidence-Linked Validation
+- Connect extracted requirements with supporting phrases from the original request.
+- Identify unsupported or mismatched claims.
+- Mark uncertain information for confirmation.
+
+### 5. Impact-Based Missing-Decision Prioritisation
+- Identify unanswered project decisions.
+- Evaluate their potential impact on scope, cost, timeline, security and delivery.
+- Explain why certain decisions require earlier clarification.
+
+### 6. Dependency-Aware Clarification
+- Identify relationships between project decisions.
+- Generate related clarification questions.
+- Help users understand how one decision can affect another.
+
+### 7. Request Version Comparison
+- Compare updated client requests.
+- Identify added requirements.
+- Identify removed requirements.
+- Highlight modified requirements.
+
+### 8. Backend and API
+- Python FastAPI backend.
+- REST API communication.
+- Gemini integration.
+- Supabase integration where configured.
+
+### 9. User Experience
+- Clean and accessible interface.
+- New Brief workflow.
+- Structured requirement presentation.
+- Human review before finalising project requirements.
+
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | React |
+| Build Tool | Vite |
+| Language | TypeScript |
+| Styling | Tailwind CSS |
+| Backend | Python |
+| API Framework | FastAPI |
+| AI Integration | Google Gemini |
+| AI SDK | google-genai |
+| Database | Supabase PostgreSQL |
+| PDF Generation | ReportLab |
+| Testing | Pytest |
+| Deployment | Render |
+| Version Control | Git and GitHub |
+
+## System Architecture
 
 ```text
-NEXORA/
-├── backend/
-│   ├── app/
-│   │   ├── routers/       # API route handlers (health.py in Phase 1)
-│   │   ├── schemas/       # Pydantic models (Phase 2+)
-│   │   ├── services/      # Gemini, quote verifier, Supabase, PDF (Phase 2+)
-│   │   ├── utils/         # Shared helpers
-│   │   ├── config.py      # Environment settings via pydantic-settings
-│   │   └── main.py        # FastAPI app factory and CORS setup
-│   ├── tests/             # pytest suite (test_health.py in Phase 1)
-│   ├── .env.example
-│   └── requirements.txt
-├── frontend/
-│   ├── src/
-│   │   ├── api/           # Typed API client
-│   │   ├── components/    # Reusable UI components (Phase 4+)
-│   │   ├── pages/         # Route-level pages (Phase 4+)
-│   │   ├── types/         # Shared TypeScript types
-│   │   ├── App.tsx        # Phase 1 shell with API health check
-│   │   ├── index.css      # Tailwind CSS entry
-│   │   └── main.tsx
-│   ├── .env.example
-│   ├── index.html
-│   ├── package.json
-│   └── vite.config.ts
-├── supabase/
-│   └── schema.sql         # briefs table, indexes, and updated_at trigger
-├── docs/                  # Sample client requests & notes (upcoming)
-├── .gitignore
-└── README.md
+       CLIENT REQUEST
+              |
+              v
+      REACT FRONTEND
+              |
+              v
+       FASTAPI BACKEND
+              |
+              v
+       GEMINI AI SERVICE
+              |
+              v
+   REQUIREMENT EXTRACTION
+              |
+              v
+    EVIDENCE VALIDATION
+              |
+              v
+   MISSING DECISION ANALYSIS
+              |
+              v
+ DEPENDENCY-AWARE QUESTIONS
+              |
+              v
+   REQUEST VERSION COMPARISON
+              |
+              v
+     EDITABLE PROJECT BRIEF
+              |
+              v
+       FINAL REVIEW
+              |
+              v
+        PDF EXPORT
 ```
 
-## Local Setup (Windows PowerShell)
+## Local Installation
 
-### 1. Backend (FastAPI)
+### Prerequisites
 
-```powershell
+- Python 3.10 or newer (as required by the project dependencies).
+- Node.js and npm.
+- Git.
+- Gemini API key.
+- Supabase credentials if database functionality is enabled.
+
+### 1. Clone Repository
+
+```bash
+git clone https://github.com/sandhyaaiml/NEXORA.git
+cd NEXORA
+```
+
+### 2. Backend Setup
+
+```bash
 cd backend
 python -m venv .venv
+```
+
+Activate the environment on Windows:
+
+```powershell
 .\.venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```bash
 pip install -r requirements.txt
+```
+
+Create your environment file:
+
+```powershell
 Copy-Item .env.example .env
-python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-Verify:
-- Health endpoint: `http://127.0.0.1:8000/api/health`
-- Interactive docs: `http://127.0.0.1:8000/docs`
+Configure the required environment variables in `.env`.
 
-Run backend tests:
-```powershell
-python -m pytest
+Start the backend:
+
+```bash
+python -m uvicorn app.main:app --reload --port 8000
 ```
 
-### 2. Frontend (React + Vite + TypeScript + Tailwind)
+Backend API:
 
-In a separate terminal:
-```powershell
+```text
+http://127.0.0.1:8000
+```
+
+API documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+### 3. Frontend Setup
+
+Open a separate terminal:
+
+```bash
 cd frontend
 npm install
+```
+
+Create the frontend environment file:
+
+```powershell
 Copy-Item .env.example .env
+```
+
+Configure the backend API URL according to the frontend environment configuration.
+
+Start the frontend:
+
+```bash
 npm run dev
 ```
 
-Verify:
-- Open `http://localhost:5173` — the Phase 1 page should report `Connected to BriefReady API (v0.1.0)`.
+Open:
 
-### 3. Supabase Schema (for Phase 3)
+```text
+http://localhost:5173
+```
 
-Run `supabase/schema.sql` in the Supabase SQL Editor when ready to connect persistence.
+## Testing
 
-## Security Notes
+Backend tests:
 
+```bash
+cd backend
+python -m pytest
+```
+
+Frontend production build:
+
+```bash
+cd frontend
+npm install
+npm run build
+```
+
+Record the actual test results and successful end-to-end test scenarios before submission.
+
+## Improvements Delivered After Round 2
+
+The final release focuses on three major improvements committed during Round 2:
+
+1. Evidence-Linked Validation
+2. Impact-Based Missing-Decision Prioritisation
+3. Dependency-Aware Questions and Request Comparison
+
+The final implementation and testing evidence for each improvement should be documented in the release submission.
+
+## Security
+
+- API keys must be stored in backend environment variables.
 - Never commit `.env` files.
-- Never put `GEMINI_API_KEY` or `SUPABASE_SERVICE_ROLE_KEY` in `frontend/.env`.
-- `GET /api/health` only exposes boolean readiness flags (`gemini_configured`, `supabase_configured`) and never returns secret values.
+- Never expose Gemini or Supabase service-role credentials in frontend code.
+- Validate user inputs before processing.
+- Review AI-generated information before using it as a final client requirement.
+
+## Future Roadmap
+
+- Improved document processing.
+- More advanced requirement validation.
+- Enhanced project risk analysis.
+- Better client collaboration workflows.
+- Additional export formats.
+- Improved request history and comparison.
+- Expanded automated testing.
+
+## Project Purpose
+
+NEXORA – BriefReady aims to bridge the communication gap between clients and development teams by transforming unclear project requests into structured, traceable and actionable requirements.
+
+**Clear Requirements. Better Decisions. Smarter Projects.**
